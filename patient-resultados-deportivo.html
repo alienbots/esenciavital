@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados · Deportivo | Esencia Vital</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .layout{display:flex;min-height:100vh;background:#f7f7f7}
+        .sidebar{width:240px;background:linear-gradient(180deg,#497c6a,#2e5f52);color:#fff;padding:20px}
+        .nav-link{display:block;padding:10px 12px;border-radius:8px;color:#eaf5f1;margin:6px 0;text-decoration:none}
+        .nav-link.active,.nav-link:hover{background:rgba(255,255,255,0.12)}
+        .content{flex:1;padding:30px}
+        .card{background:#fff;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,0.06);padding:24px;margin-bottom:20px}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+        .label{font-weight:600;margin-bottom:6px;color:#374151;font-size:14px}
+        .input{width:100%;border:1px solid #e5e7eb;border-radius:10px;padding:8px}
+        .meter{height:10px;background:#e5e7eb;border-radius:999px;position:relative}
+        .bar{position:absolute;top:0;left:0;height:100%;background:#4CAF50;border-radius:999px}
+    </style>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <a class="nav-link" href="patient-anamnesis-datos.html">Datos personales</a>
+        <a class="nav-link" href="patient-antropometrico.html">Antropométrico</a>
+        <a class="nav-link" href="patient-dietetico.html">Dietético</a>
+        <a class="nav-link" href="patient-resultados-clinico.html">Clínico y Salud</a>
+        <a class="nav-link active" href="patient-resultados-deportivo.html">Deportivo</a>
+        <a class="nav-link" href="patient-requerimientos.html">Requerimientos</a>
+        <a class="nav-link" href="patient-dieta-intercambios.html">Intercambios</a>
+        <a class="nav-link" href="patient-dieta-menu.html">Menú semanal</a>
+        <a class="nav-link" href="dashboard.html">← Volver al dashboard</a>
+    </aside>
+    <main class="content">
+        <div class="card">
+            <h3 style="margin-bottom:10px">Composición corporal (estimada)</h3>
+            <div class="grid">
+                <div>
+                    <div class="label">Grasa corporal (%)</div>
+                    <input id="gc" class="input" type="number" step="0.1">
+                </div>
+                <div>
+                    <div class="label">Masa muscular (kg)</div>
+                    <input id="mm" class="input" type="number" step="0.1">
+                </div>
+            </div>
+            <div class="meter" style="margin-top:14px"><div id="gc_bar" class="bar" style="width:0%"></div></div>
+        </div>
+        <div class="card">
+            <h3 style="margin-bottom:10px">Somatotipo (simple)</h3>
+            <div class="grid">
+                <div><div class="label">Endomorfia</div><input id="endo" class="input" type="number" step="0.1"></div>
+                <div><div class="label">Mesomorfia</div><input id="meso" class="input" type="number" step="0.1"></div>
+                <div><div class="label">Ectomorfia</div><input id="ecto" class="input" type="number" step="0.1"></div>
+            </div>
+        </div>
+    </main>
+</div>
+<script>
+ const KEY='ev_patient_resultados_deportivo';
+ function save(){const d={gc:gc.value,mm:mm.value,endo:endo.value,meso:meso.value,ecto:ecto.value};localStorage.setItem(KEY, JSON.stringify(d));}
+ function load(){const d=JSON.parse(localStorage.getItem(KEY)||'{}');['gc','mm','endo','meso','ecto'].forEach(k=>{if(d[k]) document.getElementById(k).value=d[k];});update();}
+ function update(){const v=parseFloat(gc.value||0);document.getElementById('gc_bar').style.width=Math.max(0,Math.min(100,v))+'%';}
+ document.addEventListener('input',()=>{save();update();});
+ load();
+</script>
+</body>
+</html>
+
+

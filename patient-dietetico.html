@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paciente · Dietético | Esencia Vital</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .layout{display:flex;min-height:100vh;background:#f7f7f7}
+        .sidebar{width:240px;background:linear-gradient(180deg,#497c6a,#2e5f52);color:#fff;padding:20px}
+        .side-title{font-weight:700;margin:10px 0 20px 0}
+        .nav-group{margin:18px 0;color:#cfe7df;font-size:14px}
+        .nav-link{display:block;padding:10px 12px;border-radius:8px;color:#eaf5f1;margin:6px 0;text-decoration:none}
+        .nav-link.active,.nav-link:hover{background:rgba(255,255,255,0.12)}
+        .content{flex:1;padding:30px}
+        .card{background:#fff;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,0.06);padding:24px;margin-bottom:20px}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+        .input{width:100%;border:1px solid #e5e7eb;border-radius:10px;padding:10px}
+        .label{font-weight:600;margin-bottom:6px;color:#374151;font-size:14px}
+        .btn{background:#4CAF50;color:#fff;border:none;border-radius:10px;padding:10px 16px;cursor:pointer}
+        .food-row{display:grid;grid-template-columns:1fr 100px 40px;gap:10px;align-items:center;margin-bottom:8px}
+        .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eef7f0;color:#2e5f52;font-size:12px;margin-right:6px}
+    </style>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="side-title">🌿 Esencia Vital</div>
+        <div class="nav-group">ANAMNESIS</div>
+        <a class="nav-link" href="patient-anamnesis-datos.html">Datos personales</a>
+        <div class="nav-group">ANTROPOMÉTRICO</div>
+        <a class="nav-link" href="patient-antropometrico.html">Antropométrico</a>
+        <div class="nav-group">DIETÉTICO</div>
+        <a class="nav-link active" href="patient-dietetico.html">Dietético</a>
+        <div class="nav-group">RESULTADOS</div>
+        <a class="nav-link" href="patient-resultados-clinico.html">Clínico y Salud</a>
+        <a class="nav-link" href="patient-resultados-deportivo.html">Deportivo</a>
+        <div class="nav-group">REQUERIMIENTOS</div>
+        <a class="nav-link" href="patient-requerimientos.html">Requerimientos</a>
+        <div class="nav-group">DIETA</div>
+        <a class="nav-link" href="patient-dieta-intercambios.html">Intercambios</a>
+        <a class="nav-link" href="patient-dieta-menu.html">Menú semanal</a>
+        <div style="margin-top:24px"><a class="nav-link" href="dashboard.html">← Volver al dashboard</a></div>
+    </aside>
+    <main class="content">
+        <div class="card">
+            <div style="display:flex;align-items:center"><h3 style="flex:1">Hábitos alimentarios</h3><button class="btn" onclick="saveAll()"><i class="fa fa-save"></i> Guardar</button></div>
+            <div class="grid">
+                <div><div class="label">Tipo de dieta</div><select id="tipo_dieta" class="input"><option>completa</option><option>hipocalórica</option><option>vegetariana</option></select></div>
+                <div><div class="label"># Comidas</div><input id="num_comidas" class="input" type="number" min="1" value="3"></div>
+                <div><div class="label">Alergias / intolerancias</div><input id="alergias" class="input" placeholder="-"></div>
+                <div><div class="label">Preferencias</div><input id="preferencias" class="input" placeholder="dulces"></div>
+                <div style="grid-column:1/-1"><div class="label">Suplementación</div><input id="suplementos" class="input" placeholder="creatina 5g/día ..."></div>
+            </div>
+        </div>
+        <div class="card">
+            <h3 style="margin-bottom:10px">Recordatorio de 24 horas</h3>
+            <div id="foods"></div>
+            <button class="btn" onclick="addFood()"><i class="fa fa-plus"></i> Añadir alimento</button>
+            <div style="margin-top:14px">
+                <span class="pill">Prot: <span id="prot">0</span> g</span>
+                <span class="pill">Grasa: <span id="grasa">0</span> g</span>
+                <span class="pill">Carbs: <span id="carbs">0</span> g</span>
+                <span class="pill">Kcal: <span id="kcal">0</span></span>
+            </div>
+        </div>
+    </main>
+</div>
+<script>
+ const KEY='ev_patient_dietetico';
+ const db={ // simple mock database of macros per 100g
+   'pan frances':{p:8,g:3,c:50,k:270},
+   'arroz blanco':{p:2.7,g:0.3,c:28,k:130},
+   'atun en conserva':{p:23,g:1,c:0,k:109}
+ };
+ function addFoodRow(v=''){const wrap=document.createElement('div');wrap.className='food-row';
+   wrap.innerHTML=`<input class="input" placeholder="alimento" value="${v}"><input class="input" type="number" placeholder="g" value="0"><button class="btn" type="button" onclick="this.parentElement.remove();calc()">🗑</button>`;
+   document.getElementById('foods').appendChild(wrap);
+ }
+ function addFood(){addFoodRow('');}
+ function calc(){let P=0,G=0,C=0,K=0;[...document.querySelectorAll('#foods .food-row')].forEach(r=>{const name=r.children[0].value.toLowerCase();const g=parseFloat(r.children[1].value||0);const item=db[name];if(item){P+=item.p*g/100;G+=item.g*g/100;C+=item.c*g/100;K+=item.k*g/100;}});document.getElementById('prot').textContent=P.toFixed(0);document.getElementById('grasa').textContent=G.toFixed(0);document.getElementById('carbs').textContent=C.toFixed(0);document.getElementById('kcal').textContent=K.toFixed(0);}
+ function saveAll(){const foods=[...document.querySelectorAll('#foods .food-row')].map(r=>({name:r.children[0].value,grams:r.children[1].value}));const data={tipo_dieta:tipo_dieta.value,num_comidas:num_comidas.value,alergias:alergias.value,preferencias:preferencias.value,suplementos:suplementos.value,foods};localStorage.setItem(KEY, JSON.stringify(data));alert('Guardado');}
+ (function load(){const d=JSON.parse(localStorage.getItem(KEY)||'null');if(!d){addFoodRow('pan frances');addFoodRow('arroz blanco');return;}tipo_dieta.value=d.tipo_dieta||'completa';num_comidas.value=d.num_comidas||3;alergias.value=d.alergias||'';preferencias.value=d.preferencias||'';suplementos.value=d.suplementos||'';(d.foods||[]).forEach(f=>addFoodRow(f.name));setTimeout(()=>{const rows=[...document.querySelectorAll('#foods .food-row')];(d.foods||[]).forEach((f,i)=>{if(rows[i]) rows[i].children[1].value=f.grams||0;calc();});});})();
+ document.getElementById('foods').addEventListener('input',calc);
+</script>
+</body>
+</html>
+
+

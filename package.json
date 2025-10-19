@@ -1,7 +1,7 @@
 {
-  "name": "saas-landing-page",
+  "name": "esencia-vital-website",
   "version": "1.0.0",
-  "description": "",
+  "description": "Esencia Vital - Consultorio de Nutrición Website",
   "main": "index.html",
   "scripts": {
     "dev": "npx tailwindcss -i ./css/input.css -o ./css/style.css --watch",

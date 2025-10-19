@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dieta · Intercambios | Esencia Vital</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .layout{display:flex;min-height:100vh;background:#f7f7f7}
+        .sidebar{width:240px;background:linear-gradient(180deg,#497c6a,#2e5f52);color:#fff;padding:20px}
+        .nav-link{display:block;padding:10px 12px;border-radius:8px;color:#eaf5f1;margin:6px 0;text-decoration:none}
+        .nav-link.active,.nav-link:hover{background:rgba(255,255,255,0.12)}
+        .content{flex:1;padding:30px}
+        .card{background:#fff;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,0.06);padding:24px;margin-bottom:20px}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+        .table{width:100%;border-collapse:separate;border-spacing:0 8px}
+        .th{font-weight:700;color:#374151;padding:8px}
+        .td{background:#f9fafb;padding:10px;border-radius:10px}
+    </style>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <a class="nav-link" href="patient-anamnesis-datos.html">Datos personales</a>
+        <a class="nav-link" href="patient-antropometrico.html">Antropométrico</a>
+        <a class="nav-link" href="patient-dietetico.html">Dietético</a>
+        <a class="nav-link" href="patient-resultados-clinico.html">Clínico y Salud</a>
+        <a class="nav-link" href="patient-resultados-deportivo.html">Deportivo</a>
+        <a class="nav-link" href="patient-requerimientos.html">Requerimientos</a>
+        <a class="nav-link active" href="patient-dieta-intercambios.html">Intercambios</a>
+        <a class="nav-link" href="patient-dieta-menu.html">Menú semanal</a>
+        <a class="nav-link" href="dashboard.html">← Volver al dashboard</a>
+    </aside>
+    <main class="content">
+        <div class="card">
+            <h3 style="margin-bottom:10px">Tabla de intercambios (ejemplo)</h3>
+            <table class="table">
+                <thead>
+                    <tr><th class="th">Grupo</th><th class="th">Ración</th><th class="th">Carbs</th><th class="th">Prot</th><th class="th">Grasa</th><th class="th">Kcal</th></tr>
+                </thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </div>
+    </main>
+</div>
+<script>
+ const data=[
+  {g:'Cereales',r:'1 rebanada pan',c:15,p:3,gf:1,k:80},
+  {g:'Frutas',r:'1 manzana',c:15,p:0,gf:0,k:60},
+  {g:'Proteínas',r:'30 g pollo',c:0,p:7,gf:3,k:60},
+  {g:'Grasas',r:'1 cdta aceite',c:0,p:0,gf:5,k:45}
+ ];
+ const tbody=document.getElementById('rows');
+ data.forEach(x=>{const tr=document.createElement('tr');tr.innerHTML=`<td class="td">${x.g}</td><td class="td">${x.r}</td><td class="td">${x.c} g</td><td class="td">${x.p} g</td><td class="td">${x.gf} g</td><td class="td">${x.k}</td>`;tbody.appendChild(tr);});
+ </script>
+</body>
+</html>
+
+

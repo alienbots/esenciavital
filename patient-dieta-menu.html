@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dieta · Menú semanal | Esencia Vital</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .layout{display:flex;min-height:100vh;background:#f7f7f7}
+        .sidebar{width:240px;background:linear-gradient(180deg,#497c6a,#2e5f52);color:#fff;padding:20px}
+        .nav-link{display:block;padding:10px 12px;border-radius:8px;color:#eaf5f1;margin:6px 0;text-decoration:none}
+        .nav-link.active,.nav-link:hover{background:rgba(255,255,255,0.12)}
+        .content{flex:1;padding:30px}
+        .card{background:#fff;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,0.06);padding:24px;margin-bottom:20px}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+        .day{background:#f9fafb;border-radius:12px;padding:12px}
+        .input{width:100%;border:1px solid #e5e7eb;border-radius:10px;padding:10px}
+        .label{font-weight:600;margin-bottom:6px;color:#374151;font-size:14px}
+        .btn{background:#4CAF50;color:#fff;border:none;border-radius:10px;padding:10px 16px;cursor:pointer}
+    </style>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <a class="nav-link" href="patient-anamnesis-datos.html">Datos personales</a>
+        <a class="nav-link" href="patient-antropometrico.html">Antropométrico</a>
+        <a class="nav-link" href="patient-dietetico.html">Dietético</a>
+        <a class="nav-link" href="patient-resultados-clinico.html">Clínico y Salud</a>
+        <a class="nav-link" href="patient-resultados-deportivo.html">Deportivo</a>
+        <a class="nav-link" href="patient-requerimientos.html">Requerimientos</a>
+        <a class="nav-link" href="patient-dieta-intercambios.html">Intercambios</a>
+        <a class="nav-link active" href="patient-dieta-menu.html">Menú semanal</a>
+        <a class="nav-link" href="dashboard.html">← Volver al dashboard</a>
+    </aside>
+    <main class="content">
+        <div class="card">
+            <div style="display:flex;align-items:center"><h3 style="flex:1">Menú semanal</h3><button class="btn" onclick="save()">Guardar</button></div>
+            <div class="grid" id="days"></div>
+        </div>
+    </main>
+</div>
+<script>
+ const KEY='ev_patient_menu'; const dias=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+ function dayTemplate(name,i){return `<div class="day"><div class="label">${name}</div>
+   <div class="label">Desayuno</div><input class="input" id="d_${i}_des">
+   <div class="label">Almuerzo</div><input class="input" id="d_${i}_alm">
+   <div class="label">Cena</div><input class="input" id="d_${i}_cen"></div>`}
+ function build(){const c=document.getElementById('days');dias.forEach((n,i)=>{const div=document.createElement('div');div.innerHTML=dayTemplate(n,i);c.appendChild(div.firstChild);});}
+ function save(){const data={};dias.forEach((_,i)=>{data[i]={des:document.getElementById(`d_${i}_des`).value,alm:document.getElementById(`d_${i}_alm`).value,cen:document.getElementById(`d_${i}_cen`).value};});localStorage.setItem(KEY, JSON.stringify(data));alert('Guardado');}
+ function load(){const d=JSON.parse(localStorage.getItem(KEY)||'{}');dias.forEach((_,i)=>{const x=d[i]||{};if(x.des) document.getElementById(`d_${i}_des`).value=x.des; if(x.alm) document.getElementById(`d_${i}_alm`).value=x.alm; if(x.cen) document.getElementById(`d_${i}_cen`).value=x.cen;});}
+ build(); load();
+ </script>
+</body>
+</html>
+
+

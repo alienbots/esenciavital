@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esencia Vital - Iniciar Sesión</title>
+    <link rel="icon" href="assets/icons/alien.webp" type="image/webp">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #4CAF50 0%, #45A049 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .login-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        .welcome-section {
+            color: white;
+            text-align: left;
+            max-width: 500px;
+            margin-right: 60px;
+        }
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .input-field {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+        }
+        .login-btn {
+            width: 100%;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .login-btn:hover {
+            background: #45A049;
+        }
+        .forgot-password {
+            text-align: right;
+            margin: 10px 0 20px 0;
+        }
+        .forgot-password a {
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .forgot-password a:hover {
+            color: #4CAF50;
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .register-link a {
+            color: #666;
+            text-decoration: none;
+        }
+        .register-link a:hover {
+            color: #4CAF50;
+        }
+        .contact-info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 14px;
+        }
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+                padding: 10px;
+            }
+            .welcome-section {
+                margin-right: 0;
+                margin-bottom: 30px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="contact-info">
+            Contáctanos: 939967892
+        </div>
+        
+        <div class="welcome-section">
+            <div class="logo">🌿</div>
+            <h1 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 20px;">Esencia Vital</h1>
+            <h2 style="font-size: 1.5rem; margin-bottom: 20px;">¡Bienvenido a nuestra plataforma!</h2>
+            <p style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 30px;">
+                Nos alegra que hayas decidido unirte a nuestra comunidad, aquí encontrarás todo lo necesario para alcanzar los objetivos de salud y bienestar de tus pacientes de una forma entretenida y única. Estamos aquí para apoyarte en cada paso del camino, ofreciéndote herramientas personalizadas, información específica y contenido profesional para contribuir a incrementar la calidad de vida en las personas.
+            </p>
+            <p style="font-size: 1.2rem; font-weight: 600; margin-bottom: 30px;">
+                ¡Tu viaje hacia una marca brillante comienza ahora!
+            </p>
+            <button class="login-btn" style="max-width: 200px;" onclick="scrollToLogin()">Conoce más</button>
+        </div>
+
+        <div class="login-card">
+            <h2 style="font-size: 1.8rem; font-weight: bold; margin-bottom: 30px; text-align: center;">Iniciar sesión</h2>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <input type="text" class="input-field" id="username" placeholder="Usuario/Email" value="Nutri_1">
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" class="input-field" id="password" placeholder="Contraseña" value="********">
+                    <i class="fas fa-eye password-toggle" onclick="togglePassword()"></i>
+                </div>
+                
+                <div class="forgot-password">
+                    <a href="#" onclick="forgotPassword()">Recuperar contraseña</a>
+                </div>
+                
+                <button type="submit" class="login-btn" id="loginBtn">
+                    Ingresar
+                </button>
+            </form>
+            
+            <div class="register-link">
+                <a href="#" onclick="showRegister()">¿Todavía no tienes una cuenta? <strong>¡Regístrate!</strong></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registerModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; display: flex; align-items: center; justify-content: center;">
+        <div style="background: white; border-radius: 20px; padding: 40px; max-width: 500px; width: 90%; max-height: 90vh; overflow-y: auto;">
+            <h2 style="font-size: 1.8rem; font-weight: bold; margin-bottom: 30px; text-align: center;">Crear cuenta</h2>
+            
+            <form id="registerForm">
+                <div class="input-group">
+                    <input type="text" class="input-field" id="regName" placeholder="Nombre completo" required>
+                </div>
+                
+                <div class="input-group">
+                    <input type="email" class="input-field" id="regEmail" placeholder="Email" required>
+                </div>
+                
+                <div class="input-group">
+                    <input type="text" class="input-field" id="regUsername" placeholder="Nombre de usuario" required>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" class="input-field" id="regPassword" placeholder="Contraseña" required>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" class="input-field" id="regConfirmPassword" placeholder="Confirmar contraseña" required>
+                </div>
+                
+                <div class="input-group">
+                    <select class="input-field" id="regUserType" required>
+                        <option value="">Tipo de usuario</option>
+                        <option value="nutritionist">Nutricionista</option>
+                        <option value="patient">Paciente</option>
+                        <option value="student">Estudiante</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="login-btn" style="margin-bottom: 20px;">
+                    Crear cuenta
+                </button>
+                
+                <div style="text-align: center;">
+                    <a href="#" onclick="hideRegister()" style="color: #666; text-decoration: none;">¿Ya tienes cuenta? Iniciar sesión</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Login form handling
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation
+            if (username && password) {
+                // Store user data in localStorage
+                const userData = {
+                    username: username,
+                    loginTime: new Date().toISOString(),
+                    isLoggedIn: true
+                };
+                localStorage.setItem('esenciaVitalUser', JSON.stringify(userData));
+                
+                // Redirect to dashboard
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Por favor, completa todos los campos');
+            }
+        });
+
+        // Registration form handling
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const username = document.getElementById('regUsername').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const userType = document.getElementById('regUserType').value;
+            
+            if (password !== confirmPassword) {
+                alert('Las contraseñas no coinciden');
+                return;
+            }
+            
+            if (name && email && username && password && userType) {
+                // Store user data
+                const userData = {
+                    name: name,
+                    email: email,
+                    username: username,
+                    userType: userType,
+                    registrationTime: new Date().toISOString(),
+                    isLoggedIn: true
+                };
+                localStorage.setItem('esenciaVitalUser', JSON.stringify(userData));
+                
+                alert('¡Cuenta creada exitosamente!');
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Por favor, completa todos los campos');
+            }
+        });
+
+        function togglePassword() {
+            const passwordField = document.getElementById('password');
+            const toggleIcon = document.querySelector('.password-toggle');
+            
+            if (passwordField.type === 'password') {
+                passwordField.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordField.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+
+        function showRegister() {
+            document.getElementById('registerModal').style.display = 'flex';
+        }
+
+        function hideRegister() {
+            document.getElementById('registerModal').style.display = 'none';
+        }
+
+        function forgotPassword() {
+            alert('Funcionalidad de recuperación de contraseña próximamente');
+        }
+
+        function scrollToLogin() {
+            document.querySelector('.login-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('registerModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideRegister();
+            }
+        });
+    </script>
+</body>
+</html>

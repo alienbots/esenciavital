@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados · Clínico y Salud | Esencia Vital</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .layout{display:flex;min-height:100vh;background:#f7f7f7}
+        .sidebar{width:240px;background:linear-gradient(180deg,#497c6a,#2e5f52);color:#fff;padding:20px}
+        .nav-link{display:block;padding:10px 12px;border-radius:8px;color:#eaf5f1;margin:6px 0;text-decoration:none}
+        .nav-link.active,.nav-link:hover{background:rgba(255,255,255,0.12)}
+        .content{flex:1;padding:30px}
+        .card{background:#fff;border-radius:16px;box-shadow:0 10px 25px rgba(0,0,0,0.06);padding:24px;margin-bottom:20px}
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+        .meter{height:10px;background:#e5e7eb;border-radius:999px;position:relative}
+        .bar{position:absolute;top:0;left:0;height:100%;background:#4CAF50;border-radius:999px}
+        .label{font-weight:600;margin-bottom:6px;color:#374151;font-size:14px}
+    </style>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <a class="nav-link" href="patient-anamnesis-datos.html">Datos personales</a>
+        <a class="nav-link" href="patient-antropometrico.html">Antropométrico</a>
+        <a class="nav-link" href="patient-dietetico.html">Dietético</a>
+        <a class="nav-link active" href="patient-resultados-clinico.html">Clínico y Salud</a>
+        <a class="nav-link" href="patient-resultados-deportivo.html">Deportivo</a>
+        <a class="nav-link" href="patient-requerimientos.html">Requerimientos</a>
+        <a class="nav-link" href="patient-dieta-intercambios.html">Intercambios</a>
+        <a class="nav-link" href="patient-dieta-menu.html">Menú semanal</a>
+        <a class="nav-link" href="dashboard.html">← Volver al dashboard</a>
+    </aside>
+    <main class="content">
+        <div class="card">
+            <h3 style="margin-bottom:10px">IMC & Peso ideal</h3>
+            <div class="grid">
+                <div>
+                    <div class="label">IMC</div>
+                    <div style="font-size:28px;font-weight:700" id="imc">--</div>
+                    <div class="meter"><div id="imc_bar" class="bar" style="width:0%"></div></div>
+                </div>
+                <div>
+                    <div class="label">Peso ideal según IMC (mín / máx)</div>
+                    <div id="peso_imc">--</div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <h3 style="margin-bottom:10px">Riesgo cardiometabólico</h3>
+            <div class="grid">
+                <div>
+                    <div class="label">Perímetro abdominal (cm)</div>
+                    <input id="per_abd" class="input" style="width:160px;border:1px solid #e5e7eb;border-radius:10px;padding:8px" type="number">
+                </div>
+                <div>
+                    <div class="label">Clasificación</div>
+                    <div id="riesgo">--</div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<script>
+ function getNumber(k){return parseFloat(localStorage.getItem(k)||'NaN');}
+ function calcIMC(){
+   const d=JSON.parse(localStorage.getItem('ev_patient_antropometrico')||'{}');
+   const peso=parseFloat(d.peso_actual||0);const est=parseFloat(d.estatura||0)/100; if(!peso||!est) return;
+   const imc=peso/(est*est); document.getElementById('imc').textContent=imc.toFixed(2)+" kg/m²";
+   const min=18.5*est*est, max=24.9*est*est; document.getElementById('peso_imc').textContent=min.toFixed(1)+" kg / "+max.toFixed(1)+" kg";
+   const pct=Math.min(100, Math.max(0,(imc/40)*100)); document.getElementById('imc_bar').style.width=pct+'%';
+ }
+ function calcRiesgo(){
+   const v=parseFloat(document.getElementById('per_abd').value||0);
+   if(!v){document.getElementById('riesgo').textContent='--';return;}
+   let c='Bajo riesgo'; if(v>=102) c='Muy alto riesgo'; else if(v>=94) c='En riesgo';
+   document.getElementById('riesgo').textContent=c;
+ }
+ (function init(){
+   const d=JSON.parse(localStorage.getItem('ev_patient_resultados_clinico')||'{}');
+   if(d.per_abd) document.getElementById('per_abd').value=d.per_abd;
+   document.getElementById('per_abd').addEventListener('input',()=>{localStorage.setItem('ev_patient_resultados_clinico', JSON.stringify({per_abd:per_abd.value}));calcRiesgo();})
+   calcIMC(); calcRiesgo();
+ })();
+</script>
+</body>
+</html>
+
+
